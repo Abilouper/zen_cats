@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Zen Cats">
+    <meta name="theme-color" content="#9333ea">
+    <title>Zen Cats Daily Drawing</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlplbiBDYXRzIERhaWx5IERyYXdpbmciLAogICJzaG9ydF9uYW1lIjogIlplbiBDYXRzIiwKICAiZGVzY3JpcHRpb24iOiAiRGFpbHkgbWluZGZ1bCBkcmF3aW5nIHByb21wdHMiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiM5MzMzZWEiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnJTIweG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyUyMHZpZXdCb3g9JzAlMjAwJTIwMTAwJTIwMTAwJyUzRSUzQ3RleHQlMjB5PScuOWVtJyUyMGZvbnQtc2l6ZT0nOTAnM0UlRjAlOUYlOTAlQjElM0MvdGV4dCUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%239333ea'/%3E%3Ctext y='.9em' x='50%25' text-anchor='middle' font-size='70'%3E🐱%3C/text%3E%3C/svg%3E">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 50%, #dbeafe 100%);
+            min-height: 100vh;
+            overscroll-behavior: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .container {
+            max-width: 42rem;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #581c87;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .initial-view {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .cat-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .initial-text {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #a855f7, #ec4899);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #9333ea, #db2777);
+        }
+        
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .prompt-view {
+            display: none;
+        }
+        
+        .prompt-view.active {
+            display: block;
+        }
+        
+        .quote-box {
+            background: linear-gradient(to right, #f3e8ff, #fce7f3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border-left: 4px solid #a855f7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quote-label {
+            font-size: 0.875rem;
+            color: #7e22ce;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .quote-text {
+            font-size: 1.25rem;
+            color: #1f2937;
+            font-style: italic;
+            line-height: 1.75;
+        }
+        
+        .prompt-box {
+            background: linear-gradient(to right, #eff6ff, #f3e8ff);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .prompt-label {
+            font-size: 0.875rem;
+            color: #1e40af;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .prompt-text {
+            font-size: 1.125rem;
+            color: #1f2937;
+            line-height: 1.75;
+        }
+        
+        .tip-box {
+            background: #fefce8;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            border: 1px solid #fde047;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tip-text {
+            font-size: 0.875rem;
+            color: #854d0e;
+        }
+        
+        .tip-bold {
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding: 2rem;
+            }
+            
+            .title {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🐱 Zen Cats Daily Drawing 🧘</h1>
+            <p class="subtitle">Your daily dose of mindful creativity</p>
+        </div>
+
+        <div class="card">
+            <div id="initialView" class="initial-view">
+                <div class="cat-emoji">🐾</div>
+                <p class="initial-text">Click below to receive your daily Zen Cat drawing prompt</p>
+                <button onclick="generatePrompt()" class="btn">
+                    <span>✨</span>
+                    Generate Today's Prompt
+                </button>
+            </div>
+
+            <div id="promptView" class="prompt-view">
+                <div class="quote-box">
+                    <p class="quote-label">TODAY'S WISDOM</p>
+                    <p id="quoteText" class="quote-text"></p>
+                </div>
+
+                <div class="prompt-box">
+                    <p class="prompt-label">YOUR DRAWING PROMPT</p>
+                    <p id="promptText" class="prompt-text"></p>
+                </div>
+
+                <div class="tip-box">
+                    <p class="tip-text">
+                        <span class="tip-bold">💡 Tip:</span> Don't worry about perfection! The goal is mindful practice and creative joy. Let your inner artist play freely.
+                    </p>
+                </div>
+
+                <button onclick="generatePrompt()" class="btn btn-full">
+                    <span>✨</span>
+                    Get New Prompt
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>✨ Draw, share, and spread the zen ✨</p>
+        </div>
+    </div>
+
+    <script>
+        const prompts = [
+            {
+                quote: "Be present in this moment, for it is the only moment that truly exists.",
+                catPrompt: "A cat sitting in lotus position with eyes gently closed, a single falling leaf frozen mid-air beside them"
+            },
+            {
+                quote: "Breathe in calm, breathe out chaos.",
+                catPrompt: "A fluffy cat doing deep breathing exercises, with swirls of peaceful blue air flowing in and chaotic red scribbles flowing out"
+            },
+            {
+                quote: "Let go of what you cannot control.",
+                catPrompt: "A cat watching a butterfly fly away, one paw slightly raised but remaining still, with a serene expression"
+            },
+            {
+                quote: "Progress, not perfection.",
+                catPrompt: "A cat attempting to balance on a yoga ball, wobbling adorably but with determined eyes and a small smile"
+            },
+            {
+                quote: "Find stillness in the chaos.",
+                catPrompt: "A peaceful cat sitting calmly in the center while other cartoon cats zoom around frantically with motion lines"
+            },
+            {
+                quote: "Stretch your body, stretch your mind.",
+                catPrompt: "A cat doing an exaggerated downward dog pose (ironically) with a thought bubble showing expanding galaxies"
+            },
+            {
+                quote: "Today's agenda: Be kind, be here, be you.",
+                catPrompt: "A cat holding a tiny planner that just says 'nap, exist, nap' with a contented expression"
+            },
+            {
+                quote: "Silence is not empty, it is full of answers.",
+                catPrompt: "A cat with one ear perked up, sitting quietly, with tiny wisdom symbols floating around their head"
+            },
+            {
+                quote: "You are exactly where you need to be.",
+                catPrompt: "A cat sitting in a random cardboard box looking completely fulfilled and enlightened"
+            },
+            {
+                quote: "Let your thoughts flow like water.",
+                catPrompt: "A cat watching their reflection in rippling water, thoughts depicted as leaves floating downstream"
+            },
+            {
+                quote: "Embrace the art of doing nothing.",
+                catPrompt: "A cat in supreme loaf position on a cushion, surrounded by soft glowing light like a saint in classical paintings"
+            },
+            {
+                quote: "Find joy in simple pleasures.",
+                catPrompt: "A cat experiencing pure bliss while batting at a simple piece of string, drawn with radiating joy lines"
+            },
+            {
+                quote: "Balance is not something you find, it's something you create.",
+                catPrompt: "A cat carefully walking on top of a fence with tail perfectly positioned, maybe juggling small meditation bells"
+            },
+            {
+                quote: "Your mind is like water: when turbulent, hard to see; when calm, everything becomes clear.",
+                catPrompt: "A cat looking into a fishbowl - one side shows muddy water with unclear thoughts, other side shows crystal clear water revealing clarity"
+            },
+            {
+                quote: "Patience is not about waiting, it's about keeping a good attitude while waiting.",
+                catPrompt: "A cat sitting by an empty food bowl with a peaceful smile and halo, while a clock shows it's almost dinner time"
+            },
+            {
+                quote: "Sometimes the most productive thing you can do is rest.",
+                catPrompt: "A cat napping in a sunbeam with a 'Do Not Disturb: Recharging' sign, tiny Z's floating upward"
+            },
+            {
+                quote: "Gratitude turns what we have into enough.",
+                catPrompt: "A cat sitting contentedly with just a small toy mouse, surrounded by a thought bubble showing a treasure chest"
+            },
+            {
+                quote: "Be curious, not judgmental.",
+                catPrompt: "A cat with wide, curious eyes examining a mysterious object with a magnifying glass, tilting head adorably"
+            },
+            {
+                quote: "Imperfection is beauty, madness is genius.",
+                catPrompt: "A slightly derpy cat with one eye half-closed and tongue slightly out, radiating confidence and wisdom"
+            },
+            {
+                quote: "The obstacle is the path.",
+                catPrompt: "A cat climbing over a large cushion with determination, seeing it as a sacred mountain to summit"
+            },
+            {
+                quote: "Calm mind brings inner strength.",
+                catPrompt: "A tiny cat sitting in meditation with an enormous powerful aura/shadow of a lion behind them"
+            },
+            {
+                quote: "Less stress, more purr.",
+                catPrompt: "A cat in a hammock with sunglasses, surrounded by calming vibration lines representing purring"
+            },
+            {
+                quote: "Accept yourself, flaws and all.",
+                catPrompt: "A cat looking in a mirror, seeing themselves with little quirks visible, giving themselves a loving head bump/nuzzle"
+            },
+            {
+                quote: "Stay grounded, but let your spirit soar.",
+                catPrompt: "A cat with paws firmly on the ground but their spirit/essence depicted as a transparent cat flying with wings above them"
+            },
+            {
+                quote: "Find your own rhythm.",
+                catPrompt: "A cat dancing to the beat of their own drum (literally a tiny drum beside them) while other cats dance differently in background"
+            },
+            {
+                quote: "Transformation begins with acceptance.",
+                catPrompt: "A cat looking at a cocoon, then shown as a cat with butterfly wings, still perfectly cat-like and content"
+            },
+            {
+                quote: "Your vibe attracts your tribe.",
+                catPrompt: "A peaceful cat sitting in meditation, surrounded by birds, butterflies, and other small creatures drawn to their calm energy"
+            },
+            {
+                quote: "Minimize noise, maximize peace.",
+                catPrompt: "A cat wearing noise-canceling headphones in zen garden, with chaos depicted faintly in a distant background bubble"
+            },
+            {
+                quote: "Sometimes you just need to pause and reset.",
+                catPrompt: "A cat sitting and pressing a large 'reset' button with their paw, with a peaceful smile"
+            },
+            {
+                quote: "Let your creativity flow without judgment.",
+                catPrompt: "A cat painting on a canvas with wild, colorful paw prints everywhere, looking absolutely delighted with the mess"
+            }
+        ];
+
+        function generatePrompt() {
+            const randomIndex = Math.floor(Math.random() * prompts.length);
+            const prompt = prompts[randomIndex];
+            
+            document.getElementById('quoteText').textContent = `"${prompt.quote}"`;
+            document.getElementById('promptText').textContent = prompt.catPrompt;
+            
+            document.getElementById('initialView').classList.add('hidden');
+            document.getElementById('promptView').classList.add('active');
+        }
+    </script>
+</body>
+</html>
